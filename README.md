@@ -164,6 +164,7 @@ Bug reports, history corrections, better Sinhala and code are all welcome.
 - [Report a bug, a mistake or an idea](../../issues/new/choose)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Report a security problem privately](SECURITY.md)
+- [See what has changed](CHANGELOG.md)
 
 ## Sources
 
@@ -182,4 +183,4 @@ Bug reports, history corrections, better Sinhala and code are all welcome.
 
 The Code of Conduct is the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
 
-Built with [three.js](https://threejs.org/) r160 (MIT License). Fonts: Marcellus, Alegreya Sans and Noto Serif Sinhala, from Google Fonts.
+Built with [three.js](https://threejs.org/) r160 (MIT License). The fonts, reading and people behind the game are listed in [CREDITS.md](CREDITS.md).

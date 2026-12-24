@@ -25,14 +25,14 @@ Not covered here:
 
 - The story, dialogue and verses were written for this game. The verses are **not** translations of the real poems on the mirror wall.
 - The frescoes in the game are new drawings, not copies of the ancient paintings.
-- The field notes explain history in this project's own words. The sources are listed in the [README](README.md#sources).
+- The field notes explain history in this project's own words. The sources are listed in [CREDITS.md](CREDITS.md).
 - History itself belongs to everyone. This licence covers only how it is written here, not the facts.
 
 ## What you can do
 
 You may share and adapt the content, including commercially, as long as you:
 
-1. **Give credit.** Name "Secrets of Sigiriya by Nipuna-Lakruwan", link to this repository and to the licence, and say if you made changes.
+1. **Give credit.** Name "Secrets of Sigiriya by Nipuna-Lakruwan", link to this repository and to the licence, and say if you made changes. Please also keep the credits in [CREDITS.md](CREDITS.md).
 2. **Share alike.** Release your adaptations under CC BY-SA 4.0 or a compatible licence.
 
 Full legal text: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
