@@ -43,6 +43,6 @@ First complete version, not public at the time.
 - 8 hidden verses and 13 field notes that say what is established, disputed, from the chronicle, unsolved or invented.
 - Music and sound made by the code, touch controls, three graphics levels and saved progress.
 
-[Unreleased]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/compare/8ae417e...main
-[1.1.0]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/compare/a6020f7...8ae417e
-[1.0.0]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/tree/a6020f7
+[Unreleased]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/releases/tag/v1.1.0
+[1.0.0]: https://github.com/Nipuna-Lakruwan/secrets-of-sigiriya/releases/tag/v1.0.0
