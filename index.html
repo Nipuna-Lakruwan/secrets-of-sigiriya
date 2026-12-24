@@ -39,6 +39,7 @@ body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;backg
 #panel,#finish{position:fixed;inset:0;z-index:5;background:#060a10b8;display:grid;place-items:center;padding:16px}#sheet,#finish>div{background:var(--plaster);color:var(--ink);width:min(680px,100%);max-height:100%;overflow:auto;padding:28px 32px;border-radius:4px;display:grid;gap:14px}#sheet h2,#finish h2{font-size:36px}#sheet button,#finish button{color:var(--ink)}#sheet .go,#finish .go{color:var(--plaster)}#sheet button:focus-visible,#finish button:focus-visible{outline-color:var(--ink)}
 .col{display:grid;justify-items:start;gap:2px}.col button:not(.go){margin-left:-16px}.keys{font-size:16px;opacity:.8}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 26px}.notes h3{font-size:21px}.notes article{font-size:16px;line-height:1.4}.notes em{font-style:normal;font-weight:700;font-size:15px;color:#2f6b4c}.notes .disputed,.notes .unsolved{color:#a93a22}.notes .chronicle{color:#7a5312}.notes .invented{color:#5b3f86}.shut{opacity:.45}.verses{display:grid;gap:6px;font-size:18px}.verses small{font-size:15px;opacity:.75}
+#title .copy{position:absolute;left:0;right:0;bottom:10px;margin:0;max-width:none;text-align:center;font-size:15px;line-height:1.2;opacity:.8;pointer-events:none}#title{padding-bottom:max(40px,6vh)}
 @media(max-width:620px){#obj{font-size:16px;left:16px}#title{background:linear-gradient(0deg,#060c14e0 8%,#060c1480 46%,#0000 66%)}#chs button{font-size:15px;padding:0 10px}#sub p{font-size:19px}#sheet{padding:22px 20px}}
 @media(max-height:520px){#title h1{font-size:44px}#title{gap:8px}#title .in{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#card.on{animation:card 4s!important;animation-duration:4s!important}}
@@ -52,7 +53,7 @@ body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;backg
  <div id="toast" role="status"></div><div id="meter" hidden role="img" aria-label="Colour left"><div></div></div><button id="act" hidden><kbd>E</kbd><span></span></button><div id="tip" hidden></div><div id="stick" hidden><div></div></div><button id="bJump">Jump</button><div id="sub" hidden></div>
 </div>
 <div id="cap" role="status"></div><div id="miss"></div>
-<div id="title"><div><p class="si" lang="si">සීගිරිය</p><h1>Secrets of Sigiriya</h1></div>
+<div id="title"><p class="copy">© 2026 Nipuna Lakruwan</p><div><p class="si" lang="si">සීගිරිය</p><h1>Secrets of Sigiriya</h1></div>
  <p class="in">One night in 495 CE. An army on the plain, a king on a rock, and a cup of water that must reach him before sunrise.</p>
  <div id="load"><p id="ltext">Carving the rock</p><div id="bar"><i></i></div></div>
  <div id="menu" hidden><div class="row"><button class="go" id="play">Begin the climb</button><button id="tnotes">Field notes</button></div><div id="chs" aria-label="Chapters"></div></div></div>
