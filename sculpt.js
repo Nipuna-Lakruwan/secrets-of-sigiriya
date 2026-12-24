@@ -1,0 +1,29 @@
+/* Sculpting: smooth-blended distance fields turned into meshes (surface nets) */
+const H3=(x,y,z)=>Math.sqrt(x*x+y*y+z*z);
+const smin=(a,b,k)=>{ const h=Math.max(k-Math.abs(a-b),0)/k; return Math.min(a,b)-h*h*k*.25; }, smax=(a,b,k)=>-smin(-a,-b,k);
+const dBall=(x,y,z,X,Y,Z,r)=>H3(x-X,y-Y,z-Z)-r;
+const dEgg=(x,y,z,X,Y,Z,a,b,c)=>{ x-=X; y-=Y; z-=Z; const k=H3(x/a,y/b,z/c), g=H3(x/(a*a),y/(b*b),z/(c*c)); return g<1e-6?-Math.min(a,b,c):k*(k-1)/g; };
+const dCone=(x,y,z,A,B,r0,r1)=>{ const bx=B[0]-A[0],by=B[1]-A[1],bz=B[2]-A[2],px=x-A[0],py=y-A[1],pz=z-A[2], t=clamp((px*bx+py*by+pz*bz)/(bx*bx+by*by+bz*bz)); return H3(px-bx*t,py-by*t,pz-bz*t)-(r0+(r1-r0)*t); };
+const dBox=(x,y,z,X,Y,Z,a,b,c,r)=>{ x=Math.abs(x-X)-a+r; y=Math.abs(y-Y)-b+r; z=Math.abs(z-Z)-c+r; return H3(Math.max(x,0),Math.max(y,0),Math.max(z,0))+Math.min(Math.max(x,y,z),0)-r; };
+function carve(f,lo,hi,h,paint){ const n=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/h)+1),[nx,ny,nz]=n, F=new Float32Array(nx*ny*nz), id=(i,j,k)=>(k*ny+j)*nx+i;
+  const B=5; for(let K=0;K<nz;K+=B)for(let Jj=0;Jj<ny;Jj+=B)for(let Ii=0;Ii<nx;Ii+=B){ const c=f(lo[0]+(Ii+2)*h,lo[1]+(Jj+2)*h,lo[2]+(K+2)*h), far=Math.abs(c)>h*6.4, k1=Math.min(nz,K+B),j1=Math.min(ny,Jj+B),i1=Math.min(nx,Ii+B); for(let k=K;k<k1;k++)for(let j=Jj;j<j1;j++)for(let i=Ii;i<i1;i++) F[id(i,j,k)]=far?c:f(lo[0]+i*h,lo[1]+j*h,lo[2]+k*h); }
+  const V0=new Int32Array(nx*ny*nz).fill(-1),P=[],I=[]; const C=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]], E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]], q=new Float32Array(8);
+  for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){ { const s=F[id(i,j,k)]; if(s>h*3||s<-h*3) continue; } let m=0; for(let c=0;c<8;c++){ q[c]=F[id(i+C[c][0],j+C[c][1],k+C[c][2])]; if(q[c]<0) m|=1<<c; } if(!m||m===255) continue; let x=0,y=0,z=0,s=0; for(const [a,b] of E){ if((q[a]<0)===(q[b]<0)) continue; const t=q[a]/(q[a]-q[b]),A=C[a],B=C[b]; x+=A[0]+(B[0]-A[0])*t; y+=A[1]+(B[1]-A[1])*t; z+=A[2]+(B[2]-A[2])*t; s++; } V0[id(i,j,k)]=P.length/3; P.push(lo[0]+(i+x/s)*h,lo[1]+(j+y/s)*h,lo[2]+(k+z/s)*h); }
+  const quad4=(a,b,c,d,fl)=>{ if(a<0||b<0||c<0||d<0) return; fl?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c); };
+  for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){ const s=F[id(i,j,k)]<0; if(s!==F[id(i+1,j,k)]<0) quad4(V0[id(i,j-1,k-1)],V0[id(i,j,k-1)],V0[id(i,j,k)],V0[id(i,j-1,k)],s); if(s!==F[id(i,j+1,k)]<0) quad4(V0[id(i-1,j,k-1)],V0[id(i-1,j,k)],V0[id(i,j,k)],V0[id(i,j,k-1)],s); if(s!==F[id(i,j,k+1)]<0) quad4(V0[id(i-1,j-1,k)],V0[id(i,j-1,k)],V0[id(i,j,k)],V0[id(i-1,j,k)],s); }
+  const N=new Float32Array(P.length),e=h*.6; for(let i=0;i<P.length;i+=3){ const x=P[i],y=P[i+1],z=P[i+2]; const p=f(x+e,y-e,z-e),q=f(x-e,y-e,z+e),r=f(x-e,y+e,z-e),s=f(x+e,y+e,z+e); const a=p-q-r+s,b=-p-q+r+s,c=-p+q-r+s; const l=Math.hypot(a,b,c)||1; N[i]=a/l; N[i+1]=b/l; N[i+2]=c/l; }
+  const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(P,3)); g.setAttribute('normal',new T.BufferAttribute(N,3)); if(paint){ const c=new Float32Array(P.length); for(let i=0;i<P.length;i+=3) c.set(paint(P[i],P[i+1],P[i+2]),i); g.setAttribute('color',new T.BufferAttribute(c,3)); } g.setIndex(I); return g; }
+const mirrorX=g=>{ const m=g.clone(),p=m.attributes.position,n=m.attributes.normal,i=m.index; for(let k=0;k<p.count;k++){ p.setX(k,-p.getX(k)); n.setX(k,-n.getX(k)); } for(let k=0;k<i.count;k+=3){ const a=i.getX(k); i.setX(k,i.getX(k+1)); i.setX(k+1,a); } return m; };
+
+/* skin, cloth and hair: fine detail follows the body, not the world */
+function fabric(color,{kind='cloth',rough=.85,metal=0,trim=null,weave=1}={}){ const m=new T.MeshStandardMaterial({color,roughness:rough,metalness:metal,side:kind==='skirt'?T.DoubleSide:T.FrontSide,vertexColors:kind==='skin'}); const u={tN:U.detail,trim:{value:new T.Color(trim||color)}};
+  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position;vQ=uv;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vB;varying vec2 vQ;uniform sampler2D tN;uniform vec3 trim;float gR;')
+    .replace('#include <color_fragment>','#include <color_fragment>\n{'+{
+      skin:'vec4 a=texture2D(tN,vB.xy*2.3+vB.z),b=texture2D(tN,vB.zy*9.);diffuseColor.rgb*=.86+.2*a.r+.1*b.r;gR=b.r-.5;',
+      cloth:'vec4 a=texture2D(tN,vec2(vB.x+vB.z,vB.y)*1.7);float w=sin(vB.y*1500.)*sin((vB.x+vB.z)*1500.);float fw=clamp(1.-fwidth(vB.y)*900.,0.,1.);diffuseColor.rgb*=.78+.4*a.r+w*.1*fw;gR=0.;',
+      skirt:'vec4 a=texture2D(tN,vec2(vQ.x*1.6,vQ.y*.5));float d=1.-vQ.y;d=vQ.y;float e=smoothstep(.15,.142,d)*smoothstep(.012,.02,d);vec2 g=vec2(fract(vQ.x*44.)-.5,(d-.08)/.055);float p=step(abs(g.x)*2.+abs(g.y),.8)+smoothstep(.012,.006,abs(d-.137))+smoothstep(.012,.006,abs(d-.026));diffuseColor.rgb*=.78+.4*a.r;diffuseColor.rgb=mix(diffuseColor.rgb,trim,clamp(p,0.,1.)*e*.9);gR=0.;',
+      hair:'float a=texture2D(tN,vec2(atan(vB.x,vB.y-.1)*1.6,vB.z*.7)).r,b=texture2D(tN,vec2(atan(vB.x,vB.y-.1)*5.,vB.z*.9)).r;diffuseColor.rgb*=.5+1.1*b*a*1.6;gR=b-.5;'}[kind]+'}')
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+gR*.35,.2,1.);')
+    .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n{float f=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);reflectedLight.indirectDiffuse*=1.+'+(kind==='skin'?'vec3(1.1,.4,.2)':'vec3(.5)')+'*f;reflectedLight.directDiffuse*=1.+'+(kind==='skin'?'vec3(.5,.12,.04)':'vec3(.2)')+'*f;}'); };
+  m.customProgramCacheKey=()=>'fab'+kind; m.defines={...m.defines,USE_UV:''}; return m; }

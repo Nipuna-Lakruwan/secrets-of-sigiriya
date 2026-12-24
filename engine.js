@@ -33,9 +33,9 @@ const gpuName=(()=>{ try{ const g=gl.getContext(),e=g.getExtension('WEBGL_debug_
 let quality=isTouch?0:/intel|swiftshader|llvmpipe|basic render|mali|adreno|vega 8/i.test(gpuName)&&!/arc/i.test(gpuName)?1:2; try{ const q=localStorage.sig_quality; if(q!=null) quality=+q; }catch{}
 
 /* ---- weathered stone, brick, soil: one world-space material ---- */
-function stone({a='#a07850',b='#6d4c33',c='#3b3029',scale=.22,bump=1,brick=0,moss=0,streak=0,rough=.93,side=T.FrontSide,flat=false,wet=0,glow}={}){
+function stone({a='#a07850',b='#6d4c33',c='#3b3029',scale=.22,bump=1,brick=0,moss=0,streak=0,rough=.93,side=T.FrontSide,flat=false,wet=0,coat=0,glow}={}){
   const m=new T.MeshStandardMaterial({color:'#fff',roughness:rough,side,flatShading:flat}); if(glow){ m.emissive=new T.Color(glow); }
-  const u={tN:U.detail,cA:{value:new T.Color(a)},cB:{value:new T.Color(b)},cC:{value:new T.Color(c)},k1:{value:new T.Vector4(scale,bump,brick,moss)},k2:{value:new T.Vector2(streak,wet)}}; m.userData.u=u;
+  const u={tN:U.detail,cA:{value:new T.Color(a)},cB:{value:new T.Color(b)},cC:{value:new T.Color(c)},k1:{value:new T.Vector4(scale,bump,brick,moss)},k2:{value:new T.Vector2(streak,wet)},k3:{value:coat}}; m.userData.u=u;
   m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP,vWN;').replace('#include <begin_vertex>',`#include <begin_vertex>
       { vec4 q=vec4(transformed,1.); vec3 nn=objectNormal;
@@ -44,7 +44,7 @@ function stone({a='#a07850',b='#6d4c33',c='#3b3029',scale=.22,bump=1,brick=0,mos
       #endif
       vWP=(modelMatrix*q).xyz; vWN=normalize(mat3(modelMatrix)*nn); }`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-      varying vec3 vWP,vWN; uniform sampler2D tN; uniform vec3 cA,cB,cC; uniform vec4 k1; uniform vec2 k2; vec3 gBump; float gH;`)
+      varying vec3 vWP,vWN; uniform sampler2D tN; uniform vec3 cA,cB,cC; uniform vec4 k1; uniform vec2 k2; uniform float k3; vec3 gBump; float gH;`)
     .replace('#include <color_fragment>',`#include <color_fragment>
       { vec3 N=normalize(vWN), w=pow(abs(N),vec3(5.)); w/=w.x+w.y+w.z; vec3 p=vWP*k1.x;
         vec4 x1=texture2D(tN,p.zy), y1=texture2D(tN,p.xz), z1=texture2D(tN,p.xy), x2=texture2D(tN,p.zy*5.3+.3), y2=texture2D(tN,p.xz*5.3+.3), z2=texture2D(tN,p.xy*5.3+.3);
@@ -53,7 +53,7 @@ function stone({a='#a07850',b='#6d4c33',c='#3b3029',scale=.22,bump=1,brick=0,mos
         gBump=-(gx*w.x+gy*w.y+gz*w.z)*k1.y*2.6; gH=q.r;
         vec3 col=mix(cB,cA,smoothstep(.32,.68,q.r*.7+L.r*.4)); col=mix(col,cC,smoothstep(.62,.9,q.a)*.55); col*=.72+.56*r.r;
         if(k1.z>0.){ vec2 b; vec2 sz; if(w.y>.5){ b=vWP.xz; sz=vec2(.9,.6);} else { b=vec2(w.x>w.z?vWP.z:vWP.x,vWP.y); sz=vec2(.46,.17);} b/=sz*k1.z; float row=floor(b.y); b.x+=.5*mod(row,2.); vec2 f=fract(b), id=floor(b); float h=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5);
-          vec2 e=smoothstep(vec2(0.),vec2(.07,.16),f)*smoothstep(vec2(0.),vec2(.07,.16),1.-f); float gap=e.x*e.y; col*=mix(.38,.82+.36*h,gap); gBump+=(w.y>.5?vec3(f.x-.5,0.,f.y-.5):vec3(0.,f.y-.5,0.))*(1.-gap)*1.1; gH*=gap; }
+          vec2 e=smoothstep(vec2(0.),vec2(.07,.16),f)*smoothstep(vec2(0.),vec2(.07,.16),1.-f); float gap=e.x*e.y; float ct=k3*smoothstep(.36,.5,texture2D(tN,vWP.zy*.09+vWP.x*.07).r*.6+q.r*.4); col=mix(col,cA*(.8+.5*r.r),ct); gap=mix(gap,1.,ct); h=mix(h,.5,ct); col*=mix(.38,.82+.36*h,gap); gBump+=(w.y>.5?vec3(f.x-.5,0.,f.y-.5):vec3(0.,f.y-.5,0.))*(1.-gap)*1.1; gH*=gap; }
         if(k2.x>0.){ float s=texture2D(tN,vec2((vWP.x+vWP.z)*.045,vWP.y*.004)).r, s2=texture2D(tN,vec2((vWP.x-vWP.z)*.13,vWP.y*.009)).r; col=mix(col,vec3(.028,.026,.027),smoothstep(.5,.72,s*.6+s2*.5)*k2.x*(1.-w.y)); col=mix(col,cA*1.35,smoothstep(.62,.78,s2)*.45*k2.x); }
         float mo=k1.w*smoothstep(.25,.85,N.y+.35*(q.r-.5)+.2*(L.a-.5)); col=mix(col,vec3(.055,.085,.028)*(0.6+r.r),mo);
         diffuseColor.rgb*=col; }`)
@@ -63,10 +63,10 @@ function stone({a='#a07850',b='#6d4c33',c='#3b3029',scale=.22,bump=1,brick=0,mos
       normal=normalize(normal+mat3(viewMatrix)*gBump);`); };
   m.customProgramCacheKey=()=>'stone'; return m; }
 const plain=(c,rough=.75,metal=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:rough,metalness:metal,...o});
-const M={ rock:stone({a:'#b08663',b:'#7a5a46',c:'#33292a',scale:.075,bump:1.5,streak:.85,moss:.25}), boulder:stone({a:'#8f7a63',b:'#5d4e42',c:'#2d2927',scale:.12,bump:1.35,streak:.5,moss:.95}),
+const M={ rock:stone({a:'#a08870',b:'#6a574b',c:'#2f2828',scale:.075,bump:1.5,streak:.85,moss:.25}), boulder:stone({a:'#8f7a63',b:'#5d4e42',c:'#2d2927',scale:.12,bump:1.35,streak:.5,moss:.95}),
   brick:stone({a:'#94614a',b:'#70493a',c:'#3c2a22',brick:1,bump:.6,moss:.5}), paving:stone({a:'#a5937a',b:'#7d6b58',c:'#463c34',brick:1.5,bump:.55,moss:.3,wet:.25}), marble:stone({a:'#b3a78f',b:'#8b7f6b',c:'#6d6253',bump:.45,rough:.7,scale:.3}),
-  soil:stone({a:'#5d6b34',b:'#59452f',c:'#2c3320',scale:.11,bump:1.1}), plaster:stone({a:'#e8d7b4',b:'#d1b98d',c:'#a88c66',scale:.2,bump:.25,rough:.65}), wood:stone({a:'#6b4328',b:'#41281a',c:'#23150e',scale:.6,bump:.5}),
-  lion:stone({a:'#c98a4c',b:'#a4612f',c:'#5a3320',scale:.18,bump:.8,brick:.9}), dark:new T.MeshBasicMaterial({color:'#020203'}), comb:stone({a:'#8a5a26',b:'#5c3814',c:'#2b190a',scale:.9,bump:1}), gold:plain('#e0a23a',.3,1), bronze:plain('#8a5a2c',.42,.9), leaf:plain('#2c5a22',.7), clay:plain('#a3532f',.8) };
+  soil:stone({a:'#4c5a2b',b:'#54422d',c:'#232b19',scale:.11,bump:1.1,moss:.35}), plaster:stone({a:'#e8d7b4',b:'#d1b98d',c:'#a88c66',scale:.2,bump:.25,rough:.65}), wood:stone({a:'#6b4328',b:'#41281a',c:'#23150e',scale:.6,bump:.5}),
+  lion:stone({a:'#bd9f74',b:'#94623f',c:'#57392a',scale:.18,bump:.75,brick:.9,coat:1}), dark:new T.MeshBasicMaterial({color:'#020203'}), comb:stone({a:'#8a5a26',b:'#5c3814',c:'#2b190a',scale:.9,bump:1}), gold:plain('#e0a23a',.3,1), bronze:plain('#8a5a2c',.42,.9), leaf:plain('#2c5a22',.7), clay:plain('#a3532f',.8) };
 
 /* ---- merged static geometry ---- */
 const zones={out:new T.Group(),summit:new T.Group(),inside:new T.Group()}; scene.add(zones.out,zones.summit,zones.inside);
@@ -118,7 +118,7 @@ const TIMES=[ // time, zenith, horizon, light colour, light power, ambient, fog 
  [0,'#0d1830','#2f435a','#a9c4ff',2.3,1.25,.0058,1.3,[-.55,.62,.46]],
  [.45,'#131d3a','#414e6b','#b4c6ff',2.1,1.25,.0062,1.3,[-.42,.5,.58]],
  [.7,'#27356b','#a8748a','#ffc4a0',4.5,.8,.0060,1.1,[.75,.2,-.38]],
- [1,'#4a78ad','#eec7a8','#ffe4c6',11.5,.12,.0021,.68,[.9,.36,-.24]]].map(k=>[k[0],...k.slice(1,4).map(c=>new T.Color(c)),...k.slice(4,8),V(...k[8]).normalize()]);
+ [1,'#4a78ad','#eec7a8','#ffe4c6',11.5,.14,.0012,.7,[.9,.36,-.24]]].map(k=>[k[0],...k.slice(1,4).map(c=>new T.Color(c)),...k.slice(4,8),V(...k[8]).normalize()]);
 let dawn=-1, inside=false;
 function setTime(t,force){ if(!force&&Math.abs(t-dawn)<.002) return; const big=force||Math.floor(t*12)!==Math.floor(dawn*12); dawn=t; let i=0; while(i<TIMES.length-2&&t>TIMES[i+1][0]) i++; const a=TIMES[i],b=TIMES[i+1],f=clamp((t-a[0])/(b[0]-a[0]));
   SK.top.value.lerpColors(a[1],b[1],f); SK.hor.value.lerpColors(a[2],b[2],f); SK.lum.value.lerpColors(a[3],b[3],f); SK.dawn.value=sstep(.5,.95,t); light.color.copy(SK.lum.value); light.intensity=mix(a[4],b[4],f)*(i===1?Math.abs(f*2-1)*.7+.3:1); hemi.intensity=mix(a[5],b[5],f); hemi.color.copy(SK.top.value).lerp(SK.hor.value,.5).multiplyScalar(2.2); hemi.groundColor.copy(SK.hor.value).multiplyScalar(.45); FOG.dens.value=mix(a[6],b[6],f); grade.expo=mix(a[7],b[7],f);
