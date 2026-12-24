@@ -24,4 +24,4 @@ For a large change, please open an issue first so we can agree on it.
 - **Respect:** Sigiriya is a World Heritage Site and was home to Buddhist monks. Characters stay fully dressed.
 - **No downloaded assets:** models, textures and sounds are made by the code.
 
-Your contribution is shared under the [MIT License](LICENSE).
+Code you contribute is shared under the [MIT License](LICENSE). Words and screenshots are shared under [CC BY-SA 4.0](LICENSE-CONTENT.md).

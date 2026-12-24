@@ -2,7 +2,8 @@
 
 **[▶ Play in your browser](https://nipuna-lakruwan.github.io/secrets-of-sigiriya/)**
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE-CONTENT.md)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code%20of%20conduct-Contributor%20Covenant-ff69b4.svg)](CODE_OF_CONDUCT.md)
 
@@ -176,7 +177,8 @@ Bug reports, history corrections, better Sinhala and code are all welcome.
 
 ## Licence and credits
 
-The game, including its code, words and pictures, is released under the [MIT License](LICENSE). You may use, change and share it if you keep the licence notice.
+- **Code:** [MIT License](LICENSE). You may use, change and share it if you keep the licence notice.
+- **Words and screenshots:** [CC BY-SA 4.0](LICENSE-CONTENT.md). You may use, change and share them if you give credit and use the same licence.
 
 The Code of Conduct is the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
 
