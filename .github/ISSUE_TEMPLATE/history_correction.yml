@@ -1,0 +1,21 @@
+name: History or Sinhala correction
+description: A fact, name, date or Sinhala word is wrong
+labels: [content]
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and where is it?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A book, article or link. Leave empty for spelling fixes.

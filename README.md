@@ -1,5 +1,11 @@
 # Secrets of Sigiriya · සීගිරිය
 
+**[▶ Play in your browser](https://nipuna-lakruwan.github.io/secrets-of-sigiriya/)**
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Code of Conduct](https://img.shields.io/badge/code%20of%20conduct-Contributor%20Covenant-ff69b4.svg)](CODE_OF_CONDUCT.md)
+
 A 3D adventure game that runs in a web browser, set at Sigiriya (Lion Rock), Sri Lanka, on the last night of King Kashyapa, 495 CE.
 
 You are a young messenger with a clay cup of water from the Kala Wewa reservoir, the last thing the king's father left him. Carry it up the rock, past guards, through paintings and across steps that exist only in a reflection, and reach the king before sunrise.
@@ -10,9 +16,13 @@ There are no downloaded models, textures or sound files. The rock, the lion, the
 
 ## Play
 
+Open **https://nipuna-lakruwan.github.io/secrets-of-sigiriya/** in Chrome, Edge, Firefox or Safari.
+
+To run it on your own computer:
+
 1. Download or clone this repository.
 2. Open a terminal in the folder and run `python -m http.server 8000`.
-3. Open `http://localhost:8000` in Chrome, Edge, Firefox or Safari.
+3. Open `http://localhost:8000`.
 
 You need a browser with WebGL 2, and an internet connection for three.js and the fonts. Loading takes a few seconds to about 15 seconds, depending on the computer.
 
@@ -145,6 +155,15 @@ The files are plain JavaScript and load in the order above. There is nothing to 
 
     python build.py
 
+## Take part
+
+Bug reports, history corrections, better Sinhala and code are all welcome.
+
+- [How to contribute](CONTRIBUTING.md)
+- [Report a bug, a mistake or an idea](../../issues/new/choose)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Report a security problem privately](SECURITY.md)
+
 ## Sources
 
 - [Wikipedia: Sigiriya](https://en.wikipedia.org/wiki/Sigiriya) and [Kashyapa I](https://en.wikipedia.org/wiki/Kashyapa_I)
@@ -155,4 +174,10 @@ The files are plain JavaScript and load in the order above. There is nothing to 
 - [Sigiriya Sky Palace](https://trishansoz.com/sigiriya/sigiriya-sky-palace.html), on the summit
 - [Mongabay: the bees at Sigiriya](https://news.mongabay.com/2022/05/a-whiz-and-a-buzz-bee-attacks-at-sri-lanka-rock-fortress-point-to-need-for-toilets/)
 
-Built with [three.js](https://threejs.org/) r160. Fonts: Marcellus, Alegreya Sans and Noto Serif Sinhala, from Google Fonts.
+## Licence and credits
+
+The game, including its code, words and pictures, is released under the [MIT License](LICENSE). You may use, change and share it if you keep the licence notice.
+
+The Code of Conduct is the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
+
+Built with [three.js](https://threejs.org/) r160 (MIT License). Fonts: Marcellus, Alegreya Sans and Noto Serif Sinhala, from Google Fonts.

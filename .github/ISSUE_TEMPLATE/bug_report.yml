@@ -1,0 +1,38 @@
+name: Bug report
+description: Something is broken, slow or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you expected as well. A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: Where in the game?
+      options:
+        - Title screen or menus
+        - 1. The water gardens
+        - 2. The boulder gardens
+        - 3. The mirror wall
+        - 4. The painted women
+        - 5. The sealed chamber
+        - 6. The lion gate
+        - 7. The palace in the sky
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Windows laptop, Chrome 140
+    validations:
+      required: true
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics setting
+      options: [Automatic, Light, Medium, High, Not sure]
