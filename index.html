@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secrets of Sigiriya</title>
+<meta name="claude:search" content="A cinematic 3D adventure game set at Sigiriya, the Lion Rock of Sri Lanka, on the last night of King Kashyapa in 495 CE. The player climbs through water gardens, guarded boulder gardens, a mirror wall that shows vanished steps, painted women, a sealed chamber, a lion gate with bees and a palace at sunrise, and can turn into a wall painting. Includes field notes on what is known, disputed or invented. Third-person puzzle adventure, dark moonlit look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&family=Noto+Serif+Sinhala:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--plaster:#efe0bd;--ink:#1d1410;--red:#a93a22;--green:#7fae8c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0b1520;color:var(--plaster);font:500 18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+[hidden]{display:none!important}h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}p{margin:0}
+button{font:700 18px/1.1 "Alegreya Sans",system-ui,sans-serif;color:var(--plaster);background:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--plaster);outline-offset:3px}button:disabled{opacity:.38;cursor:not-allowed}
+.go{background:var(--red);padding:0 28px;min-height:54px;font-size:20px;border-radius:3px}.go:hover:not(:disabled){background:#c24a2e}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,6vh,64px) clamp(20px,6vw,90px);background:linear-gradient(78deg,#060c14cc,#060c1455 34%,#0000 55%)}
+#title h1{font-size:clamp(46px,8vw,104px);max-width:7em}#title .si{font:500 clamp(22px,3vw,34px)/1.3 "Noto Serif Sinhala",serif;color:#d99a5c}
+#title .in{max-width:440px}#title .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#chs{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:-12px;max-width:720px}#chs button{padding:0 12px;font-weight:500;font-size:16px;opacity:.9}#chs button:hover:not(:disabled){color:#f0a56a}#chs button:disabled{opacity:.36}
+#bar{width:min(340px,70vw);height:4px;background:#ffffff2a}#bar i{display:block;height:100%;width:4%;background:#d99a5c;transition:width .3s}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 8px #000b}
+#obj{position:absolute;left:24px;top:20px;max-width:min(380px,calc(100vw - 150px));font-size:18px;line-height:1.3}#obj.new{animation:in 1s}@keyframes in{0%{opacity:0;transform:translateX(-14px)}}
+#tools{position:absolute;right:14px;top:10px;display:flex}#tools button{pointer-events:auto;width:46px;padding:0;display:grid;place-items:center}
+#act{position:absolute;left:50%;bottom:19%;translate:-50% 0;pointer-events:auto;display:flex;align-items:center;gap:10px;background:#120c08c9;border-radius:4px;padding:0 18px 0 10px;white-space:nowrap}#act kbd{font:700 16px/28px "Alegreya Sans",sans-serif;width:28px;text-align:center;background:var(--plaster);color:var(--ink);border-radius:3px;text-shadow:none}
+#tip{position:absolute;left:50%;bottom:9%;translate:-50% 0;font-size:18px;text-align:center;width:min(90vw,560px)}
+#meter{position:absolute;left:50%;bottom:13%;translate:-50% 0;width:220px;height:12px;border-radius:6px;background:#120c08c9;padding:2px}#meter div{height:100%;border-radius:4px;background:linear-gradient(90deg,#a93a22,#dba541 45%,#6f9f78)}
+#eye{position:absolute;left:50%;top:22%;translate:-50% 0;width:74px;height:37px;clip-path:path("M0 18 Q37 -16 74 18 Q37 53 0 18Z");background:linear-gradient(90deg,#e2482a calc(var(--s)*100%),#efe0bd66 0)}
+#sub{position:absolute;left:50%;bottom:7%;translate:-50% 0;width:min(720px,calc(100vw - 32px));background:#120c08d9;padding:18px 24px 14px;border-radius:4px;pointer-events:auto;cursor:pointer;text-shadow:none}#sub b{font:400 20px/1.2 Marcellus,Georgia,serif;color:#e2a262}#sub p{font-size:21px;line-height:1.35;margin:4px 0 6px}#sub small{font-size:14px;opacity:.7}
+.picks{display:grid;gap:8px;margin-top:12px}.picks button{background:#efe0bd1c;text-align:left;padding:12px 16px;border-radius:3px;font-weight:500;font-size:19px;line-height:1.25}.picks button:hover{background:var(--red)}
+.talk #obj,.talk #act,.talk #tools{opacity:0}
+#toast{position:absolute;right:20px;top:72px;width:min(320px,calc(100vw - 40px));background:var(--plaster);color:var(--ink);text-shadow:none;padding:12px 16px;border-radius:3px;opacity:0;transform:translateX(20px);transition:.4s}#toast.on{opacity:1;transform:none}#toast b{display:block;font:400 17px/1.2 Marcellus,Georgia,serif;color:var(--red)}#toast span{line-height:1.3;display:block}
+#card{position:absolute;left:0;right:0;top:32%;text-align:center;opacity:0;padding:0 20px}#card h2{font-size:clamp(38px,6vw,72px)}#card p{font-size:21px;margin-top:8px}#card.on{animation:card 5s}@keyframes card{12%,72%{opacity:1}0%{letter-spacing:.06em}100%{opacity:0}}
+#miss{position:fixed;inset:0;display:grid;place-items:center;font:400 30px/1.2 Marcellus,Georgia,serif;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;padding:24px}#miss.on{opacity:1}
+#cap{position:fixed;left:50%;bottom:5vh;translate:-50% 0;width:min(780px,90vw);text-align:center;font-size:clamp(19px,2.3vw,25px);line-height:1.35;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3}#cap.on{opacity:1}#cap small{display:block;font-size:15px;opacity:.65;margin-top:4px}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;transition:height .7s;z-index:2;pointer-events:none}body::before{top:0}body::after{bottom:0}.cine::before{height:9vh}.cine::after{height:17vh}.cine #hud{opacity:0}
+#stick{position:absolute;width:124px;height:124px;margin:-62px;border-radius:50%;border:2px solid #efe0bd88;background:#120c0844}#stick div{position:absolute;inset:36px;border-radius:50%;background:#efe0bdcc}
+#bJump{display:none;position:absolute;right:26px;bottom:34px;width:88px;height:88px;border-radius:50%;background:#a93a22cc;pointer-events:auto;border:2px solid #efe0bd99;touch-action:none}.touch #bJump{display:block}.touch #act{bottom:150px}.touch #act kbd{display:none}.touch #act{padding:0 18px}.touch #tip{bottom:210px}.touch #meter{bottom:134px}.talk #bJump{opacity:0;pointer-events:none}
+#panel,#finish{position:fixed;inset:0;z-index:5;background:#060a10b8;display:grid;place-items:center;padding:16px}#sheet,#finish>div{background:var(--plaster);color:var(--ink);width:min(680px,100%);max-height:100%;overflow:auto;padding:28px 32px;border-radius:4px;display:grid;gap:14px}#sheet h2,#finish h2{font-size:36px}#sheet button,#finish button{color:var(--ink)}#sheet .go,#finish .go{color:var(--plaster)}#sheet button:focus-visible,#finish button:focus-visible{outline-color:var(--ink)}
+.col{display:grid;justify-items:start;gap:2px}.col button:not(.go){margin-left:-16px}.keys{font-size:16px;opacity:.8}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 26px}.notes h3{font-size:21px}.notes article{font-size:16px;line-height:1.4}.notes em{font-style:normal;font-weight:700;font-size:15px;color:#2f6b4c}.notes .disputed,.notes .unsolved{color:#a93a22}.notes .chronicle{color:#7a5312}.notes .invented{color:#5b3f86}.shut{opacity:.45}.verses{display:grid;gap:6px;font-size:18px}.verses small{font-size:15px;opacity:.75}
+@media(max-width:620px){#obj{font-size:16px;left:16px}#title{background:linear-gradient(0deg,#060c14e0 8%,#060c1480 46%,#0000 66%)}#chs button{font-size:15px;padding:0 10px}#sub p{font-size:19px}#sheet{padding:22px 20px}}
+@media(max-height:520px){#title h1{font-size:44px}#title{gap:8px}#title .in{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#card.on{animation:card 4s!important;animation-duration:4s!important}}
+</style>
+</head>
+<body class="titled">
+<canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+<div id="hud" hidden>
+ <div id="obj" role="status"></div><div id="card"></div><div id="eye" hidden role="img" aria-label="A guard is noticing you"></div>
+ <div id="tools"><button id="hnotes" aria-label="Field notes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M3 5.500c3-1.300 6-1.300 9 .800 3-2.100 6-2.100 9-.800V19c-3-1.300-6-1.300-9 .800-3-2.100-6-2.100-9-.800zM12 6.300v13.500"/></svg></button><button id="hpause" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><rect x="5" y="4" width="4" height="14"/><rect x="13" y="4" width="4" height="14"/></svg></button></div>
+ <div id="toast" role="status"></div><div id="meter" hidden role="img" aria-label="Colour left"><div></div></div><button id="act" hidden><kbd>E</kbd><span></span></button><div id="tip" hidden></div><div id="stick" hidden><div></div></div><button id="bJump">Jump</button><div id="sub" hidden></div>
+</div>
+<div id="cap" role="status"></div><div id="miss"></div>
+<div id="title"><div><p class="si" lang="si">සීගිරිය</p><h1>Secrets of Sigiriya</h1></div>
+ <p class="in">One night in 495 CE. An army on the plain, a king on a rock, and a cup of water that must reach him before sunrise.</p>
+ <div id="load"><p id="ltext">Carving the rock</p><div id="bar"><i></i></div></div>
+ <div id="menu" hidden><div class="row"><button class="go" id="play">Begin the climb</button><button id="tnotes">Field notes</button></div><div id="chs" aria-label="Chapters"></div></div></div>
+<div id="panel" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="finish" hidden><div role="dialog" aria-modal="true"><h2>The cup is empty</h2><p></p><p>Real: Kashyapa, Dhatusena and Moggallana, the gardens, the frescoes, the mirror wall, the lion. Invented: the messenger, the monk, the sealed chamber, and everything the painted women say. The field notes tell you which is which.</p><div class="row"><button class="go" id="fclose">Back to the rock</button><button data-do="notes">Field notes</button></div></div></div>
+<script>
+{ const inline=[...document.querySelectorAll('script[type="text/plain"]')], files=['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','engine.js','people.js','world.js','story.js','sound.js','game.js'], names=['Fetching the tools','Lighting the torches','Mixing the pigments','Carving the rock','Remembering the story','Tuning the flute','Opening the gate']; let i=0; const bar=document.querySelector('#bar i'), text=document.getElementById('ltext');
+  const bad=()=>{ text.textContent='The game could not start in this browser. It needs WebGL 2 and an internet connection.'; bar.parentElement.hidden=true; }; addEventListener('error',e=>{ if(!window.SIG){ i=99; bad(); } });
+  const next=()=>{ if(i>=files.length){ if(!window.SIG) return bad(); document.getElementById('load').hidden=true; document.getElementById('menu').hidden=false; document.getElementById('play').focus(); return; } text.textContent=names[i]; bar.style.width=(i+1)/files.length*100+'%'; setTimeout(()=>{ const s=document.createElement('script'); const code=inline.find(e=>e.dataset.file===files[i]); if(code){ s.textContent=code.textContent; document.body.append(s); i++; next(); } else { s.src=files[i]; s.onload=()=>{ i++; next(); }; s.onerror=bad; document.body.append(s); } },60); }; next(); }
+</script>
+</body>
+</html>
